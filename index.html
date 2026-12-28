@@ -865,7 +865,7 @@ window.createCycleView = function(series, asOf) {
     jobless: ["失业率", "#566c8a", 1, "倒序%"]
   };
   const configs = [
-    ["美股周期/防御、金融条件与股债市场", ["sector_cycle","fci","spx","ief"], "两条价格曲线采用独立对数轴。金融条件指数向上表示宽松。"],
+    ["美股周期/防御、金融条件与股债市场", ["sector_cycle","fci","spx","ief"], "点击标普 500 或美债 ETF 图例可显示价格曲线，各用独立对数轴。金融条件指数向上表示宽松。", ["spx","ief"]],
     ["美股周期/防御与美国经济", ["sector_cycle","pmi","jobless","cpi"], "美股周期/防御比值上升表示周期行业相对走强。失业率向上表示就业改善。"],
     ["金融条件与美国经济", ["fci","pmi","jobless","cpi"], "金融条件指数与失业率均为倒序。虚线对应 FCI 0 和 PMI 50。"]
   ];
@@ -876,7 +876,7 @@ window.createCycleView = function(series, asOf) {
       log:unit==="对数",invert:unit.includes("倒序"),pct:unit.includes("%")});
   }
   let years=10, active=null;
-  const cards = configs.map(([title,keys,note],i)=>{
+  const cards = configs.map(([title,keys,note,hidden=[]],i)=>{
     const node=document.createElement("article");
     node.className="board cycleCard";
     node.innerHTML='<div class="cycleTitle"><h2><span>0'+(i+1)+'</span>'+title+'</h2><time></time></div>'+
@@ -887,10 +887,11 @@ window.createCycleView = function(series, asOf) {
     const lines=keys.map(key=>{
       const s=series[key], btn=document.createElement("button");
       btn.style.setProperty("--ink",s.color);
-      btn.setAttribute("aria-pressed","true");
+      const on=!hidden.includes(key);
+      btn.setAttribute("aria-pressed",String(on));
       btn.innerHTML='<span>'+s.name+(s.invert?" ↓":s.log?" · 对数":"")+'</span><strong></strong><time></time>';
       node.querySelector(".cycleLegend").appendChild(btn);
-      const line={...s, key, value:btn.querySelector("strong"),stamp:btn.querySelector("time"),on:true};
+      const line={...s, key, value:btn.querySelector("strong"),stamp:btn.querySelector("time"),on};
       btn.onclick=()=>{
         if(line.on && lines.filter(l=>l.on).length===1)return;
         line.on=!line.on;
