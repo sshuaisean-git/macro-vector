@@ -334,6 +334,52 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
   #bubbleReadout b{font-size:14px}
 }
 
+/* Cycle charts */
+#cyclePeriod{display:flex;gap:2px;margin-left:auto;padding:3px;background:#e6ebf3;border-radius:9px}
+#cyclePeriod button{color:#53627b;border-radius:6px;padding:7px 14px;font-size:13px}
+#cyclePeriod button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 4px #223b681a;font-weight:650}
+.cycleCard{padding:22px 24px 16px;margin-bottom:18px}
+.cycleTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cycleTitle time{min-width:148px;text-align:right}
+.cycleTitle h2{font-size:18px;display:flex;align-items:center;gap:11px}
+.cycleTitle h2 span{color:var(--blue);background:#eef3ff;padding:4px 7px;font-size:13px;border-radius:6px}
+.cycleCard time,.cycleCard p{color:var(--muted);font-size:12px;font-weight:400}
+.cycleCard p{border-top:1px solid var(--line);padding-top:12px;line-height:1.6}
+.cycleLegend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 0 10px}
+.cycleLegend button{color:var(--ink);text-align:left;display:flex;align-items:baseline;gap:3px 9px;flex-wrap:wrap;padding:6px 12px;border-radius:7px;background:#f7f9fc}
+.cycleLegend button:hover{background:#f0f4fb}
+.cycleLegend button[aria-pressed=false]{opacity:.42}
+.cycleLegend button[aria-pressed=false] span{text-decoration:line-through}
+.cycleLegend span{display:flex;align-items:center;gap:6px;font-size:13px;width:100%;font-weight:600}
+.cycleLegend span::before{content:"";width:17px;height:3px;background:currentColor;border-radius:3px}
+.cycleLegend strong{font-size:21px;letter-spacing:-.4px}
+.cyclePlot{position:relative;margin:2px 0 10px}
+.cyclePlot canvas{width:100%;height:clamp(290px,40vh,450px);display:block;cursor:crosshair;touch-action:pan-y}
+.cyclePlot i{position:absolute;top:14px;bottom:32px;border-left:1px dashed #172f58;pointer-events:none}
+@media(max-width:1000px){
+  .heading{flex-wrap:wrap;gap:10px}
+  #moves{order:3;width:100%;padding:0;border:0}
+  .cycleLegend button{padding:6px 8px}
+  .cycleLegend strong{font-size:17px}
+}
+@media(max-width:760px){
+  .cycleCard{padding:14px 9px 12px}
+  .cycleTitle h2{font-size:16px;gap:6px}
+  .cycleTitle time{width:100%;text-align:left}
+  .cycleLegend{grid-template-columns:repeat(2,1fr);padding:10px 0;gap:5px}
+  .cycleLegend button{gap:2px 6px}
+  .cycleLegend span{font-size:12px}
+  .cycleLegend span::before{width:11px}
+  .cycleLegend time{font-size:10px}
+  .cyclePlot canvas{height:270px}
+  #cyclePeriod{width:100%;margin-left:0}
+  #cyclePeriod button{flex:1;padding:6px 4px}
+  .cycleHeader{flex-wrap:wrap}
+  .heading h1::after{display:none}
+  .heading .period{order:4;width:100%}
+  .heading .period button{flex:1}
+}
+
 </style>
 </head>
 <body>
@@ -368,6 +414,7 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
     <div class="heading">
       <h1>操作速览</h1>
       <a class="bubbleLink" href="#bubbles"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="12" r="5" fill="#3168cc"/><circle cx="14" cy="5" r="4" fill="#d9504c"/><circle cx="15" cy="15" r="2.5" fill="#92aace"/></svg>气泡图</a>
+      <a class="bubbleLink" href="#cycles"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round"><path d="M1 13Q5 1 10 10T19 6" stroke="#285ccc"/><path d="M1 7Q5 18 10 12T19 13" stroke="#d9504c"/></svg>周期图</a>
       <div id="moves"></div>
       <div class="period" role="group" aria-label="统计区间"></div>
     </div>
@@ -409,6 +456,20 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
       <p>横轴取总表中各资产的最新总信号，纵轴按看板资产近 240 日收益率从低到高排名，同收益取平均名次。虚线标出两个维度的 50% 水平。</p>
       <p>用 60 日跨度的 EWMA 计算年化波动率，再与自身过去 240 日的均值和标准差比较。气泡面积随波动率 Z 值降低而线性增大。</p>
       <p>标普500、沪深300、伦敦金现、30年国债各承担 25% 的风险。每个交易日用此前 240 期日收益的协方差确定组合权重。颜色表示资产与该组合最近 240 期日收益的皮尔逊相关系数，负相关为蓝色，零附近为浅灰色，正相关越高红色越深。</p>
+    </details>
+  </section>
+  <section id="cycles" hidden>
+    <div class="bubbleHeader cycleHeader">
+      <a href="#overview" class="bubbleLink">← 操作速览</a>
+      <h1>周期图</h1>
+      <div id="cyclePeriod" role="group" aria-label="周期图区间"></div>
+    </div>
+    <div id="cycleError" class="notice" hidden></div>
+    <div id="cyclePlots"></div>
+    <details class="bubbleNotes"><summary>指标口径与时间对齐</summary>
+      <p>行业周期（sector_cycle）为周期行业与防御行业两个风险平价组合的净值比。比值上升说明周期行业相对走强。</p>
+      <p>金融条件指数（FCI）汇总股市、黄金、美元、波动率、美债利率和信用指标。各项以 2,400 日滚动标准分数衡量，至少 3 项有效时按可用权重汇总。FCI 越高，金融条件越紧。</p>
+      <p>美国 ISM 制造业 PMI、非季调 CPI 同比、季调失业率按所属月末绘制，缺报处断开。日期表示数据所属期，不代表公布日。倒序轴保留原值。点选图例可隐藏或恢复曲线。</p>
     </details>
   </section>
   <section id="detail" hidden>
@@ -457,7 +518,7 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
     <dd>红色底纹表示偏多，蓝色表示偏空，离中性越远颜色越深。竖线仅标出最近两次跨越 50% 的切换，跳过中性点和缺失值。区间外的标记只列日期。合成、动量总行与纯价格信号不叠加指标。</dd>
   </dl>
 </dialog>
-<script src="./data.js?v=1798460495215838-2-mmmcmmmrccmmmmmmmmmmmmmmmmmm-bubble"></script>
+<script src="./data.js?v=1798460495215838-2-mmmcmmmrccmmmmmmmmmmmmmmmmmm-cycles"></script>
 <script>
 "use strict";
 window.renderSignalCharts = function(raw,row,period) {
@@ -789,6 +850,212 @@ window.createBubbleView = function(assets) {
 };
 
 "use strict";
+window.createCycleView = function(series, asOf) {
+  const host = document.getElementById("cyclePlots");
+  const periods = document.getElementById("cyclePeriod");
+  const day = 86400000, end = Date.parse(asOf);
+  const iso = t => new Date(t).toISOString().slice(0,10);
+  const specs = {
+    sector_cycle: ["行业周期", "#225ad0", 3],
+    fci: ["金融条件指数", "#cf3946", 3, "倒序"],
+    spx: ["标普 500", "#25344b", 2, "对数"],
+    ief: ["7–10 年美债 ETF", "#c36910", 2, "对数"],
+    pmi: ["ISM 制造业 PMI", "#774635", 1],
+    cpi: ["CPI 同比", "#d0690d", 1, "%"],
+    jobless: ["失业率", "#566c8a", 1, "倒序%"]
+  };
+  const configs = [
+    ["行业周期、金融条件与股债市场", ["sector_cycle","fci","spx","ief"], "两条价格曲线采用独立对数轴。金融条件指数向上表示宽松。"],
+    ["行业周期与美国经济", ["sector_cycle","pmi","jobless","cpi"], "行业周期向上表示周期行业相对走强。失业率向上表示就业改善。"],
+    ["金融条件与美国经济", ["fci","pmi","jobless","cpi"], "金融条件指数与失业率均为倒序。虚线对应 FCI 0 和 PMI 50。"]
+  ];
+  for (const [key,line] of Object.entries(series)) {
+    line.times = line.dates.map(Date.parse);
+    const [name,color,precision,unit=""] = specs[key];
+    Object.assign(line,{name,color,precision,monthly:["pmi","jobless","cpi"].includes(key),
+      log:unit==="对数",invert:unit.includes("倒序"),pct:unit.includes("%")});
+  }
+  let years=10, active=null;
+  const cards = configs.map(([title,keys,note],i)=>{
+    const node=document.createElement("article");
+    node.className="board cycleCard";
+    node.innerHTML='<div class="cycleTitle"><h2><span>0'+(i+1)+'</span>'+title+'</h2><time></time></div>'+
+      '<div class="cycleLegend"></div><div class="cyclePlot"><canvas tabindex="0" aria-label="'+title+
+      '，按左右键查看读数"></canvas><i hidden></i></div><p>'+note+'</p>';
+    host.appendChild(node);
+    const canvas=node.querySelector("canvas"), rule=node.querySelector("i");
+    const lines=keys.map(key=>{
+      const s=series[key], btn=document.createElement("button");
+      btn.style.setProperty("--ink",s.color);
+      btn.setAttribute("aria-pressed","true");
+      btn.innerHTML='<span>'+s.name+(s.invert?" ↓":s.log?" · 对数":"")+'</span><strong></strong><time></time>';
+      node.querySelector(".cycleLegend").appendChild(btn);
+      const line={...s, key, value:btn.querySelector("strong"),stamp:btn.querySelector("time"),on:true};
+      btn.onclick=()=>{
+        if(line.on && lines.filter(l=>l.on).length===1)return;
+        line.on=!line.on;
+        btn.setAttribute("aria-pressed",String(line.on));
+        drawAll();
+      };
+      return line;
+    });
+    const card={node,canvas,lines,rule,date:node.querySelector(".cycleTitle time")};
+    function locate(e){
+      const x=e.clientX-canvas.getBoundingClientRect().left;
+      const ratio=Math.max(0,Math.min(1,(x-card.left)/card.width));
+      readAll(Math.round((card.start+ratio*(end-card.start))/day)*day);
+    }
+    canvas.onpointermove=locate;
+    canvas.onpointerdown=locate;
+    canvas.onpointerleave=e=>{if(e.pointerType==="mouse")readAll(null)};
+    canvas.onkeydown=e=>{
+      if(e.key==="Escape")readAll(null);
+      if(["ArrowLeft","ArrowRight"].includes(e.key)){
+        e.preventDefault();
+        readAll(Math.max(card.start,Math.min(end,(active??end)+(e.key==="ArrowLeft"?-day:day))));
+      }
+    };
+    canvas.onblur=()=>readAll(null);
+    return card;
+  });
+  function until(times,t){
+    let a=0,b=times.length;
+    while(a<b){
+      const mid=(a+b)>>1;
+      if(times[mid]<=t)a=mid+1;else b=mid;
+    }
+    return a-1;
+  }
+  function readAll(t){
+    active=t;
+    for(const c of cards){
+      const at=t??end;
+      c.rule.hidden=t===null || t<c.start;
+      if(!c.rule.hidden)c.rule.style.left=c.x(t)+"px";
+      c.date.textContent=t===null?iso(c.start)+" — "+asOf:iso(t);
+      for(const l of c.lines){
+        let j=until(l.times,at);
+        if(t===null)while(j>=0 && l.values[j]==null)j--;
+        const ok=j>=0 && l.times[j]>=c.start;
+        l.value.textContent=ok && l.values[j]!=null ? l.values[j].toFixed(l.precision)+(l.pct?"%":"") : "—";
+        l.stamp.textContent=ok?l.dates[j].slice(0,l.monthly?7:10):"";
+      }
+    }
+  }
+  // Four independent scales share the same grid. Only prices use log distance.
+  function scale(l,paired){
+    const transform=l.log?Math.log:x=>x;
+    let low=Infinity, high=-Infinity;
+    for(let j=l.first;j<l.values.length;j++){
+      if(l.values[j]==null)continue;
+      const v=transform(l.values[j]);
+      low=Math.min(low,v);high=Math.max(high,v);
+    }
+    if(low===Infinity)return null;
+    const ref=l.key==="pmi"?50:0;
+    const center=paired&&(l.key==="fci"||l.key==="pmi")?ref:(low+high)/2;
+    const half=Math.max(center-low,high-center,1e-4)*1.09;
+    const y=v=>.5+(l.invert?1:-1)*(transform(v)-center)/(2*half);
+    const tick=r=>{
+      let v=center+(l.invert?1:-1)*(r-.5)*2*half;
+      if(l.log)v=Math.exp(v);
+      const digits=l.log?(v>=200?0:1):half<.1?3:half<1?2:1;
+      return (+v.toFixed(digits))+(l.pct?"%":"");
+    };
+    return {y,tick};
+  }
+  function draw(c){
+    const {canvas,lines}=c;
+    const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+    if(!w || !h)return;
+    const small=w<600, gap=small?36:56, left=gap*2, width=w-left*2, top=14, height=h-top-32;
+    const startDate=new Date(end);
+    startDate.setUTCFullYear(startDate.getUTCFullYear()-years);
+    const start=Math.max(years?+startDate:0,lines[0].times[0]);
+    const x=t=>left+width*(t-start)/(end-start);
+    Object.assign(c,{start,left,width,x});
+    canvas.width=Math.round(dpr*w);canvas.height=Math.round(dpr*h);
+    const ctx=canvas.getContext("2d");
+    ctx.scale(dpr,dpr);
+    ctx.font=(small?"10":"12")+'px "Segoe UI",sans-serif';
+    ctx.textBaseline="middle";
+    function stroke(x1,y1,x2,y2,color){
+      ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    }
+    const ticks=small?4:6;
+    for(let i=0;i<=ticks;i++){
+      const y=top+height*i/ticks;
+      stroke(left,y,w-left,y,"#e2e8f2");
+    }
+    const n=Math.max(2,Math.floor(width/(small?64:100)));
+    ctx.textAlign="center";
+    for(let i=0;i<=n;i++){
+      const t=start+(end-start)*i/n;
+      stroke(x(t),top,x(t),top+height,"#eff2f8");
+      ctx.fillStyle="#60708b";
+      ctx.fillText(iso(t).slice(0,7),x(t),h-13);
+    }
+    const paired=lines[0].key==="fci";
+    if(paired){
+      ctx.setLineDash([5,4]);
+      stroke(left,top+height/2,w-left,top+height/2,"#8596ad");
+      ctx.setLineDash([]);
+    }
+    lines.forEach((l,i)=>{
+      if(!l.on)return;
+      l.first=until(l.times,start-1)+1;
+      const axis=scale(l,paired);
+      if(!axis)return;
+      const onLeft=i<2, offset=(i%2)*gap+(small?4:9);
+      ctx.textAlign=onLeft?"right":"left";
+      ctx.fillStyle=l.color;
+      for(let k=0;k<=ticks;k++){
+        ctx.fillText(axis.tick(k/ticks),onLeft?left-offset:w-left+offset,top+height*k/ticks,gap-3);
+      }
+      ctx.strokeStyle=l.color;
+      ctx.lineWidth=small?1.25:l.monthly?1.95:1.55;
+      ctx.lineJoin="round";
+      ctx.beginPath();
+      let move=true,last=null;
+      for(let j=l.first;j<l.times.length;j++){
+        if(l.values[j]==null){move=true;continue}
+        const xx=x(l.times[j]), yy=top+height*axis.y(l.values[j]);
+        if(move)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
+        move=false;last=[xx,yy];
+      }
+      ctx.stroke();
+      if(last){
+        ctx.beginPath();ctx.arc(...last,3.4,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle="white";ctx.lineWidth=1;ctx.stroke();
+      }
+    });
+  }
+  function drawAll(){
+    if(!host.clientWidth)return;
+    cards.forEach(draw);readAll(null);
+  }
+  for(const y of [1,3,5,10,0]){
+    const button=document.createElement("button");
+    button.textContent=y?"近"+y+"年":"全部";
+    button.setAttribute("aria-pressed",String(years===y));
+    button.onclick=()=>{
+      years=y;
+      for(const b of periods.children)b.setAttribute("aria-pressed",String(b===button));
+      drawAll();
+    };
+    periods.appendChild(button);
+  }
+  // Changing the cursor label can wrap a heading. Resize only for plot size changes.
+  const resize=new ResizeObserver(()=>{
+    if(!host.clientWidth)return;
+    cards.forEach(draw);
+    readAll(active);
+  });
+  for(const card of cards)resize.observe(card.canvas);
+  return drawAll;
+};
+
+"use strict";
 (() => {
   const $ = id => document.getElementById(id);
   const data = window.assetSummary;
@@ -994,10 +1261,30 @@ window.createBubbleView = function(assets) {
   const back=document.querySelector(".back");
   back.onclick=()=>{location.hash=fromBubbles?"bubbles":"overview"};
   const bubbleView=window.createBubbleView(assets);
+  let cycleView;
+  async function showCycles(){
+    const ticket=++requestId, error=$("cycleError");
+    document.title="周期图 | Macro Vector";
+    if(cycleView){cycleView();return}
+    error.hidden=false;
+    error.textContent="正在读取周期图…";
+    try{
+      await loadScript(base+"cycle-data.js?v="+data.version);
+      if(ticket!==requestId)return;
+      if(window.cycleData?.version!==data.version)throw new Error("周期图与总表版本不一致");
+      cycleView=window.createCycleView(window.cycleData.series,data.date);
+      cycleView();
+      error.hidden=true;
+    }catch(err){
+      if(ticket===requestId)error.textContent=err.message+"，请刷新页面或重新生成完整看板。";
+    }
+  }
   function route(){
     const [id,key]=location.hash.slice(1).split("/");
     const a=assetOf(id),r=a&&(byKey(a,key)||a.rows[0]);
     const bubbles=id==="bubbles" && bubbleView;
+    const cycles=id==="cycles";
+    $("cycles").hidden=!cycles;
     $("bubbles").hidden=!bubbles;
     if(r){
       back.lastChild.textContent=fromBubbles?"资产气泡图":"操作速览";
@@ -1010,8 +1297,8 @@ window.createBubbleView = function(assets) {
       if(!selection)scrollPos=0;
       plot?.destroy();plot=null;selection=null;
       fromBubbles=!!bubbles;
-      $("detail").hidden=true;$("overview").hidden=!!bubbles;
-      if(bubbles)bubbleView();else drawTable();
+      $("detail").hidden=true;$("overview").hidden=!!bubbles||cycles;
+      if(cycles)showCycles();else if(bubbles)bubbleView();else drawTable();
       window.scrollTo(0,scrollPos);
     }
   }
