@@ -467,7 +467,7 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
     <div id="cycleError" class="notice" hidden></div>
     <div id="cyclePlots"></div>
     <details class="bubbleNotes"><summary>指标口径与时间对齐</summary>
-      <p>行业周期（sector_cycle）为周期行业与防御行业两个风险平价组合的净值比。比值上升说明周期行业相对走强。</p>
+      <p>美股周期/防御（sector_cycle）为美股周期行业与防御行业两个风险平价组合的净值比。比值上升说明周期行业相对走强。</p>
       <p>金融条件指数（FCI）汇总股市、黄金、美元、波动率、美债利率和信用指标。各项以 2,400 日滚动标准分数衡量，至少 3 项有效时按可用权重汇总。FCI 越高，金融条件越紧。</p>
       <p>美国 ISM 制造业 PMI、非季调 CPI 同比、季调失业率按所属月末绘制，缺报处断开。日期表示数据所属期，不代表公布日。倒序轴保留原值。点选图例可隐藏或恢复曲线。</p>
     </details>
@@ -518,7 +518,7 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
     <dd>红色底纹表示偏多，蓝色表示偏空，离中性越远颜色越深。竖线仅标出最近两次跨越 50% 的切换，跳过中性点和缺失值。区间外的标记只列日期。合成、动量总行与纯价格信号不叠加指标。</dd>
   </dl>
 </dialog>
-<script src="./data.js?v=1798460495215838-2-mmmcmmmrccmmmmmmmmmmmmmmmmmm-cycles"></script>
+<script src="./data.js?v=1798460495215838-2-mmmcmmmrccmmmmmmmmmmmmmmmmmm-cycles-2"></script>
 <script>
 "use strict";
 window.renderSignalCharts = function(raw,row,period) {
@@ -856,7 +856,7 @@ window.createCycleView = function(series, asOf) {
   const day = 86400000, end = Date.parse(asOf);
   const iso = t => new Date(t).toISOString().slice(0,10);
   const specs = {
-    sector_cycle: ["行业周期", "#225ad0", 3],
+    sector_cycle: ["美股周期/防御", "#225ad0", 3],
     fci: ["金融条件指数", "#cf3946", 3, "倒序"],
     spx: ["标普 500", "#25344b", 2, "对数"],
     ief: ["7–10 年美债 ETF", "#c36910", 2, "对数"],
@@ -865,8 +865,8 @@ window.createCycleView = function(series, asOf) {
     jobless: ["失业率", "#566c8a", 1, "倒序%"]
   };
   const configs = [
-    ["行业周期、金融条件与股债市场", ["sector_cycle","fci","spx","ief"], "两条价格曲线采用独立对数轴。金融条件指数向上表示宽松。"],
-    ["行业周期与美国经济", ["sector_cycle","pmi","jobless","cpi"], "行业周期向上表示周期行业相对走强。失业率向上表示就业改善。"],
+    ["美股周期/防御、金融条件与股债市场", ["sector_cycle","fci","spx","ief"], "两条价格曲线采用独立对数轴。金融条件指数向上表示宽松。"],
+    ["美股周期/防御与美国经济", ["sector_cycle","pmi","jobless","cpi"], "美股周期/防御比值上升表示周期行业相对走强。失业率向上表示就业改善。"],
     ["金融条件与美国经济", ["fci","pmi","jobless","cpi"], "金融条件指数与失业率均为倒序。虚线对应 FCI 0 和 PMI 50。"]
   ];
   for (const [key,line] of Object.entries(series)) {
