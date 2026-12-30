@@ -282,12 +282,12 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
   .toolbar{padding-inline:6px}
   th:first-child,td:first-child{width:119px}
 }
-.bubbleHeader,.bubbleLink,.bubbleLegend,.bubbleScale,.bubbleSize,#bubbleReadout{display:flex;align-items:center}
+.bubbleHeader,.bubbleLink,.bubbleLegend,.bubbleScale,.bubbleSize,.bubbleReadout{display:flex;align-items:center}
 .bubbleHeader{padding:22px 0 17px;gap:20px}
 .bubbleHeader h1{font-size:23px}
 .bubbleLink{font-size:14px;color:#224ea5;text-decoration:none;gap:6px;font-weight:600;border-radius:7px;background:#e6edfd;padding:8px 12px;white-space:nowrap}
 .bubbleLink:hover{background:#d9e5ff}
-#bubblePick{margin-left:auto;width:auto;max-width:35%;border:1px solid #d9e2f1;border-radius:7px;background:white;appearance:auto;font-size:14px;padding:7px 10px}
+.bubblePick{margin-left:auto;width:auto;max-width:35%;border:1px solid #d9e2f1;border-radius:7px;background:white;appearance:auto;font-size:14px;padding:7px 10px}
 .bubbleLegend{flex-wrap:wrap;gap:16px;padding:18px 24px 0;color:#506078;font-size:12px}
 .bubbleLegend strong{margin-right:auto;font-size:14px;color:#233655}
 .bubbleLegend strong span{font-weight:400;color:#60728c;font-size:12px}
@@ -297,19 +297,19 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
 .bubbleSize i{border:1px solid #576982;background:#e8edf6;border-radius:50%;width:6px;height:6px}
 .bubbleSize i:nth-child(2){width:11px;height:11px}
 .bubbleSize i:nth-child(3){width:17px;height:17px}
-#bubbleCanvas{padding:0 12px 12px}
-#bubbleSvg{width:100%;height:clamp(460px,60vh,740px);display:block;fill:#63748d;font-size:12px}
-#bubbleSvg .xCaption{fill:#233655;font-weight:600;font-size:14px}
+.bubbleCanvas{padding:0 12px 12px}
+.bubbleCanvas svg{width:100%;height:clamp(460px,60vh,740px);display:block;fill:#63748d;font-size:12px}
+.bubbleCanvas svg .xCaption{fill:#233655;font-weight:600;font-size:14px}
 .bubblePoint{outline:none;cursor:pointer}
 .bubblePoint .dot{stroke:#263449;stroke-width:1;fill-opacity:.93}
 .bubblePoint text{fill:#253651;stroke:white;stroke-width:3.5;paint-order:stroke;stroke-linejoin:round;font-weight:500}
 .bubblePoint.active text,.bubblePoint:focus-visible text{fill:#103b9a;font-weight:700}
 .bubblePoint.active .dot,.bubblePoint:focus-visible .dot{stroke:#132a54;stroke-width:2.5}
-#bubbleReadout{gap:14px;justify-content:space-between;border-top:1px solid var(--line);padding:16px 24px;background:#f8faff;border-radius:0 0 14px 14px}
-#bubbleReadout a{color:#244eae;font-weight:600;text-decoration:none;max-width:29%;font-size:16px}
-#bubbleReadout a:hover{text-decoration:underline}
-#bubbleReadout span{color:var(--muted);font-size:12px}
-#bubbleReadout b{color:#172a4b;display:block;font-weight:600;font-size:18px;margin-top:3px}
+.bubbleReadout{gap:14px;justify-content:space-between;border-top:1px solid var(--line);padding:16px 24px;background:#f8faff;border-radius:0 0 14px 14px}
+.bubbleReadout a{color:#244eae;font-weight:600;text-decoration:none;max-width:29%;font-size:16px}
+.bubbleReadout a:hover{text-decoration:underline}
+.bubbleReadout span{color:var(--muted);font-size:12px}
+.bubbleReadout b{color:#172a4b;display:block;font-weight:600;font-size:18px;margin-top:3px}
 .bubbleNotes{margin-top:14px;line-height:1.75;font-size:13px;color:var(--muted)}
 .bubbleNotes summary{cursor:pointer;color:#405879}
 .bubbleNotes p{margin-top:5px}
@@ -318,20 +318,46 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
   .bubbleLegend strong{width:100%}
   .bubbleHeader{gap:10px}
   .bubbleHeader h1{font-size:19px}
-  #bubbleReadout{padding:12px 16px;gap:10px}
+  .bubbleReadout{padding:12px 16px;gap:10px}
 }
 @media(max-width:680px){
   .bubbleHeader{flex-wrap:wrap;padding:14px 0}
   .bubbleHeader h1::after{display:none}
   .bubbleLink{font-size:12px;padding:6px 8px;gap:4px}
-  #bubblePick{font-size:12px;max-width:34%;padding:5px}
+  .bubblePick{font-size:12px;max-width:34%;padding:5px}
   .bubbleScale i{width:66px}
-  #bubbleCanvas{padding:0 1px 10px}
-  #bubbleSvg{font-size:10px;height:540px}
-  #bubbleReadout{display:grid;grid-template-columns:repeat(4,1fr);padding:10px;gap:8px 4px}
-  #bubbleReadout a{grid-column:1/-1;max-width:none;font-size:14px}
-  #bubbleReadout span{font-size:11px}
-  #bubbleReadout b{font-size:14px}
+  .bubbleCanvas{padding:0 1px 10px}
+  .bubbleCanvas svg{font-size:10px;height:540px}
+  .bubbleReadout{display:grid;grid-template-columns:repeat(4,1fr);padding:10px;gap:8px 4px}
+  .bubbleReadout a{grid-column:1/-1;max-width:none;font-size:14px}
+  .bubbleReadout span{font-size:11px}
+  .bubbleReadout b{font-size:14px}
+}
+
+#performanceBoard{margin-top:26px;scroll-margin-top:12px}
+.performanceHeader{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line)}
+#performanceCount{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+.performanceHeader .bubblePick{margin-left:0;max-width:26%}
+.bubbleScale b:first-of-type{color:#2057be}
+.bubbleScale b:last-of-type{color:#bb283c}
+#performanceSvg{height:clamp(520px,67vh,800px)}
+.bubbleGuide{stroke:#a1aec0;stroke-width:.9;pointer-events:none}
+.bubbleGuide.active{stroke:#123777;stroke-width:1.7}
+.selectedDot{stroke:#132a54;stroke-width:2.5}
+@media(max-width:900px){
+  .performanceHeader{padding:14px;gap:10px;flex-wrap:wrap}
+  .performanceHeader .bubblePick{margin-left:auto;max-width:44%}
+  .performanceHeader .period{order:3;width:100%}
+  .performanceHeader .period button{flex:1}
+  #performanceSvg{height:640px}
+}
+@media(max-width:680px){
+  #jumpPerformance{margin-left:auto}
+  #bubblePick{max-width:100%;width:100%}
+  .performanceHeader{padding:12px 10px}
+  #performanceCount{display:block;margin:3px 0 0}
+  #performanceSvg{height:690px}
+  .bubbleLegend .bubbleScale i{width:66px}
 }
 
 /* Cycle charts */
@@ -441,7 +467,8 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
     <div class="bubbleHeader">
       <a href="#overview" class="bubbleLink">← 操作速览</a>
       <h1>资产气泡图</h1>
-      <select id="bubblePick" aria-label="定位资产"></select>
+      <button class="bubbleLink" id="jumpPerformance">策略表现 ↓</button>
+      <select id="bubblePick" class="bubblePick" aria-label="定位资产"></select>
     </div>
     <div class="board bubbleBoard">
       <div class="bubbleLegend">
@@ -449,13 +476,31 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
         <span class="bubbleSize"><i></i><i></i><i></i>波动率 Z 值越低，气泡越大</span>
         <span class="bubbleScale">与风险平价组合的相关系数 <b>−1</b><i></i><b>+1</b></span>
       </div>
-      <div id="bubbleCanvas"><svg id="bubbleSvg" role="group" aria-label="横轴为综合信号，纵轴为截面动量。选择气泡查看读数。"></svg></div>
-      <div id="bubbleReadout" aria-live="polite"></div>
+      <div class="bubbleCanvas"><svg id="bubbleSvg" role="group" aria-label="横轴为综合信号，纵轴为截面动量。选择气泡查看读数。"></svg></div>
+      <div id="bubbleReadout" class="bubbleReadout" aria-live="polite"></div>
     </div>
     <details class="bubbleNotes"><summary>计算口径与风险平价组合</summary>
       <p>横轴取总表中各资产的最新总信号，纵轴按看板资产近 240 日收益率从低到高排名，同收益取平均名次。虚线标出两个维度的 50% 水平。</p>
       <p>用 60 日跨度的 EWMA 计算年化波动率，再与自身过去 240 日的均值和标准差比较。气泡面积随波动率 Z 值降低而线性增大。</p>
       <p>标普500、沪深300、伦敦金现、30年国债各承担 25% 的风险。每个交易日用此前 240 期日收益的协方差确定组合权重。颜色表示资产与该组合最近 240 期日收益的皮尔逊相关系数，负相关为蓝色，零附近为浅灰色，正相关越高红色越深。</p>
+    </details>
+    <article class="board bubbleBoard" id="performanceBoard">
+      <div class="performanceHeader">
+        <h2>策略表现 <span id="performanceCount"></span></h2>
+        <div class="period" role="group" aria-label="策略表现区间"></div>
+        <select id="performancePick" class="bubblePick" aria-label="定位资产总信号"></select>
+      </div>
+      <div class="bubbleLegend">
+        <strong>信息比率 <span>· 纵轴</span></strong>
+        <span class="bubbleSize"><i></i><i></i><i></i>年化收益率越高，气泡越大</span>
+        <span class="bubbleScale">换手率 <b>低</b><i></i><b>高</b></span>
+      </div>
+      <div class="bubbleCanvas"><svg id="performanceSvg" role="group" aria-label="各资产总信号的 Calmar 和信息比率，面积表示年化收益率，颜色表示换手率。"></svg></div>
+      <div id="performanceReadout" class="bubbleReadout" aria-live="polite"></div>
+    </article>
+    <details class="bubbleNotes"><summary>策略表现与换手率口径</summary>
+      <p>每项资产只取总信号策略。横轴 Calmar 为年化收益率除以最大回撤绝对值，纵轴信息比率以半仓持有该资产为基准。区间与操作速览同步，历史不足时使用已有样本。</p>
+      <p>气泡面积按所选区间内各资产年化收益率的最小值至最大值线性放大，负收益按原值排序。颜色按年化单边换手率的截面分位映射，最低为深蓝，中位附近为浅灰，最高为深红。指标缺失的资产不绘制。</p>
     </details>
   </section>
   <section id="cycles" hidden>
@@ -518,7 +563,7 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
     <dd>红色底纹表示偏多，蓝色表示偏空，离中性越远颜色越深。竖线仅标出最近两次跨越 50% 的切换，跳过中性点和缺失值。区间外的标记只列日期。合成、动量总行与纯价格信号不叠加指标。</dd>
   </dl>
 </dialog>
-<script src="./data.js?v=1798590864619524-2-mmmcmmmrccmmmmmmmmmmmmmmmmmm-cycles-2"></script>
+<script src="./data.js?v=1798629939970050-2-mmmcmmmrccmmmmmmmmmmmmmmmmmm-cycles-2"></script>
 <script>
 "use strict";
 window.renderSignalCharts = function(raw,row,period) {
@@ -719,9 +764,8 @@ window.renderSignalCharts = function(raw,row,period) {
 "use strict";
 
 // Area follows the summary chart's 80–1200 scale; labels can move but points never do.
-window.createBubbleView = function(assets) {
+window.createBubbleView = function(assets,getYears) {
   const byId = id => document.getElementById(id);
-  const svg = byId("bubbleSvg"), pick = byId("bubblePick"), readout = byId("bubbleReadout");
   if (!assets.every(a => a.bubble)) {
     document.querySelector(".bubbleLink").hidden = true;
     return null;
@@ -735,7 +779,7 @@ window.createBubbleView = function(assets) {
     "大商所豆粕期货价格指数":"豆粕期货","上期有色金属指数":"上期有色",
     "美元兑离岸人民币":"美元 / 离岸人民币","上证10年国债":"上证10年债"
   };
-  const zs=assets.map(a=>a.bubble.z), lo=Math.min(...zs), hi=Math.max(...zs);
+
   const percent = n => n.toFixed(2)+"%";
   const signed = n => (n>0?"+":"")+n.toFixed(2);
   const color = n => {
@@ -749,93 +793,167 @@ window.createBubbleView = function(assets) {
     parent.appendChild(el);
     return el;
   };
-  const groups=new Map();
+  const performance = a => a.rows[0].windows[getYears()];
+  const available = a => {
+    const w=performance(a);
+    return w && [w.calmar,w.ir,w.turn,w.ann].every(Number.isFinite);
+  };
+  // Keep both charts on the same asset, regardless of which selector was used.
+  const charts = ["bubble","performance"].map(prefix=>{
+    const chart={svg:byId(prefix+"Svg"),pick:byId(prefix+"Pick"),readout:byId(prefix+"Readout"),
+      perf:prefix==="performance",groups:new Map()};
+    for(const a of assets)chart.pick.add(new Option(a.name,a.id));
+    chart.pick.onchange=()=>highlight(assets.find(a=>a.id===chart.pick.value));
+    return chart;
+  });
   let current=assets.find(a=>a.name==="标普500") || assets[0];
-  for(const a of assets)pick.add(new Option(a.name,a.id));
-  function describe(a){
+  function describe(a,perf){
+    if(perf){
+      if(!available(a))return [["所选区间","指标不完整"]];
+      const w=performance(a);
+      return [["Calmar",w.calmar.toFixed(2)],["信息比率",w.ir.toFixed(2)],
+              ["年化收益率",percent(w.ann*100)],["年化换手率",w.turn.toFixed(2)+"×"]];
+    }
     const b=a.bubble;
     return [["综合信号",percent(a.rows[0].signal*100)],["动量分位",percent(b.rank)],
             ["波动率 Z 值",signed(b.z)],["组合相关系数",signed(b.corr)]];
   }
   function highlight(a){
     current=a;
-    pick.value=a.id;
-    for(const [asset,g] of groups)g.classList.toggle("active",asset===a);
-    readout.replaceChildren();
-    const link=document.createElement("a");
-    link.href="#"+a.id+"/"+a.rows[0].key;
-    link.textContent=a.name+" ↗";
-    link.title="查看净值和信号详情";
-    readout.appendChild(link);
-    for(const [label,value] of describe(a)){
-      const item=document.createElement("span"), number=document.createElement("b");
-      item.textContent=label;
-      number.textContent=value;
-      item.appendChild(number);
-      readout.appendChild(item);
+    for(const {svg,groups,pick,readout,perf} of charts){
+      pick.value=a.id;
+      for(const [asset,{g,guide}] of groups){
+        g.classList.toggle("active",asset===a);
+        guide?.classList.toggle("active",asset===a);
+      }
+      // Show the selected bubble even when another asset is at the same coordinates.
+      svg.querySelector(".bubbleFocus")?.remove();
+      const selected=groups.get(a);
+      if(perf && selected){
+        const overlay=make(svg,"g",{class:"bubbleFocus","pointer-events":"none","aria-hidden":"true"});
+        if(selected.guide)overlay.appendChild(selected.guide.cloneNode());
+        const dot=selected.g.querySelector(".dot").cloneNode();
+        dot.setAttribute("class","selectedDot");
+        overlay.appendChild(dot);
+      }
+      readout.replaceChildren();
+      const link=document.createElement("a");
+      link.href="#"+a.id+"/"+a.rows[0].key;
+      link.textContent=a.name+" ↗";
+      link.title="查看净值和信号详情";
+      readout.appendChild(link);
+      for(const [label,value] of describe(a,perf)){
+        const item=document.createElement("span"), number=document.createElement("b");
+        item.textContent=label;
+        number.textContent=value;
+        item.appendChild(number);
+        readout.appendChild(item);
+      }
     }
   }
-  pick.onchange=()=>highlight(assets.find(a=>a.id===pick.value));
-  function draw(){
+  function axis(values,count){
+    let min=Math.min(...values),max=Math.max(...values);
+    const pad=(max-min)*.07 || Math.max(.1,Math.abs(min)*.1);
+    min-=pad;max+=pad;
+    const raw=(max-min)/count, power=10**Math.floor(Math.log10(raw));
+    const step=[1,2,2.5,5,10].reduce((best,n)=>
+      Math.abs(raw/power-n)<Math.abs(raw/power-best)?n:best)*power;
+    const ticks=[];
+    for(let i=Math.ceil(min/step);i<=Math.floor(max/step);i++)ticks.push(+(i*step).toPrecision(8));
+    return {ticks,ratio:v=>(v-min)/(max-min)};
+  }
+  function drawChart({svg,perf,groups}){
     const W=svg.clientWidth,H=svg.clientHeight;
     if(!W||!H)return;
     svg.replaceChildren();
     groups.clear();
+    const list=perf?assets.filter(available):assets;
+    if(perf)byId("performanceCount").textContent=list.length+" 项资产 · 仅总信号";
+    if(!list.length){
+      make(svg,"text",{x:W/2,y:H/2,"text-anchor":"middle"},"所选区间没有完整的策略指标");
+      return;
+    }
     const mobile=W<620, font=mobile?11:W<950?12:13;
     const scale=Math.max(.53,Math.min(1,W/950,H/510));
-    const left=mobile?50:66,right=W-(mobile?20:40),top=mobile?22:32,bottom=H-(mobile?58:64);
-    const X=v=>left+v*(right-left)/100, Y=v=>bottom-v*(bottom-top)/100;
-    const step=mobile?25:10;
-    for(let n=0;n<=100;n+=step){
-      const style=n===50?{stroke:"#97a7be","stroke-dasharray":"5 5","stroke-width":1.3}:{stroke:"#e8edf4"};
-      make(svg,"line",{x1:X(n),x2:X(n),y1:top,y2:bottom,...style});
-      make(svg,"line",{x1:left,x2:right,y1:Y(n),y2:Y(n),...style});
-      make(svg,"text",{x:X(n),y:bottom+30,"text-anchor":"middle"},n+"%");
-      make(svg,"text",{x:left-(mobile?15:26),y:Y(n)+4,"text-anchor":"end"},n+"%");
+    const left=mobile?49:66,right=W-(mobile?20:40),top=mobile?22:32,bottom=H-(mobile?58:64);
+    const n=mobile?4:10;
+    const fixed={ticks:Array.from({length:n+1},(_,i)=>i*100/n),ratio:v=>v/100};
+    const horizontal=perf?axis(list.map(a=>performance(a).calmar),n):fixed;
+    const vertical=perf?axis(list.map(a=>performance(a).ir),8):fixed;
+    const X=v=>left+horizontal.ratio(v)*(right-left), Y=v=>bottom-vertical.ratio(v)*(bottom-top);
+    const style=v=>v===(perf?0:50)?{stroke:"#97a7be","stroke-dasharray":"5 5","stroke-width":1.3}:{stroke:"#e8edf4"};
+    const tick=v=>perf?String(v):v+"%";
+    for(const v of horizontal.ticks){
+      make(svg,"line",{x1:X(v),x2:X(v),y1:top,y2:bottom,...style(v)});
+      make(svg,"text",{x:X(v),y:bottom+30,"text-anchor":"middle"},tick(v));
     }
-    make(svg,"text",{x:(left+right)/2,y:H-5,"text-anchor":"middle",class:"xCaption"},"综合信号");
-    const points=assets.map(a=>{
-      const b=a.bubble, area=80+(hi===lo?0:(hi-b.z)/(hi-lo))*1120;
-      return {a,x:X(a.rows[0].signal*100),y:Y(b.rank),r:Math.sqrt(area/Math.PI)*scale,label:short[a.name]||a.name};
+    for(const v of vertical.ticks){
+      make(svg,"line",{x1:left,x2:right,y1:Y(v),y2:Y(v),...style(v)});
+      make(svg,"text",{x:left-(mobile?13:22),y:Y(v)+4,"text-anchor":"end"},tick(v));
+    }
+    make(svg,"text",{x:(left+right)/2,y:H-5,"text-anchor":"middle",class:"xCaption"},perf?"Calmar":"综合信号");
+    const sizes=list.map(a=>perf?performance(a).ann:-a.bubble.z);
+    const lo=Math.min(...sizes),hi=Math.max(...sizes);
+    const turns=perf?list.map(a=>performance(a).turn).sort((a,b)=>a-b):[];
+    // Midrank for ties, with the two ends of the turnover scale at -1 and +1.
+    const rank=t=>turns.length<2?0:(turns.indexOf(t)+turns.lastIndexOf(t))/(turns.length-1)-1;
+    const points=list.map((a,i)=>{
+      const w=perf?performance(a):null;
+      const x=X(perf?w.calmar:a.rows[0].signal*100),y=Y(perf?w.ir:a.bubble.rank);
+      const area=80+(hi===lo ? .5 : (sizes[i]-lo)/(hi-lo))*1120;
+      return {a,x,y,r:Math.sqrt(area/Math.PI)*scale,label:short[a.name]||a.name,
+              fill:color(perf?rank(w.turn):a.bubble.corr)};
     }).sort((a,b)=>b.r-a.r);
     const guides=make(svg,"g",{"pointer-events":"none"});
     const positions=[];
-    // Try both sides at several offsets, penalizing overlap with points and earlier labels.
     const measure=document.createElement("canvas").getContext("2d");
     measure.font="500 "+font+"px "+getComputedStyle(svg).fontFamily;
-    for(const p of points){
-      const {a,x,y,r,label}=p;
-      const width=measure.measureText(label).width+6, h=font+6;
+    // Search outward from each fixed data point. Dense clusters need both horizontal
+    // and vertical offsets, especially when a short window has a Calmar outlier.
+    for(const {a,x,y,r,label,fill} of points){
+      const width=measure.measureText(label).width+7,h=font+6;
       let best;
-      for(const side of [1,-1]){
-        for(let i=0;i<=18;i++){
-          const dy=Math.ceil(i/2)*(i%2?1:-1)*h*.6;
-          const cx=x+side*(width/2+5+(Math.abs(dy)>r+6?0:r));
-          const cy=y+dy;
-          const l=cx-width/2,t=cy-h/2,u=l+width,b=t+h;
-          if(l<left-9||u>W-3||t<1||b>bottom+17)continue;
-          let score=Math.abs(dy)+(side<0?1:0);
-          for(const q of positions){
-            if(l<q.u&&u>q.l&&t<q.b&&b>q.t)score+=1000;
+      function consider(cx,cy){
+        const l=cx-width/2,t=cy-h/2,u=l+width,b=t+h;
+        if(l<left-8||u>W-3||t<1||b>bottom+12)return;
+        const ax=Math.max(l,Math.min(u,x)),ay=Math.max(t,Math.min(b,y));
+        let score=Math.hypot(ax-x,ay-y)+.17*Math.hypot(cx-x,cy-y);
+        if(best && score>=best.score)return;
+        if(positions.some(q=>l<q.u&&u>q.l&&t<q.b&&b>q.t))return;
+        for(const q of points){
+          const d=Math.hypot(Math.max(l-q.x,0,q.x-u),Math.max(t-q.y,0,q.y-b));
+          if(d<q.r+1)score+=500;
+        }
+        if(!best||score<best.score)best={l,t,u,b,cx,cy,ax,ay,score};
+      }
+      for(let d=0;d<Math.max(W,H);d+=h*.6){
+        if(best && d>best.score+width/2+r)break;
+        for(const side of [1,-1]){
+          const cx=x+side*(width/2+r+4+d);
+          consider(cx,y);
+          for(const dir of [1,-1]){
+            consider(x+side*(width/2+r+4),y+dir*d);
+            consider(x+side*d,y+dir*(r+h/2+3+d));
+            consider(x+side*(width/2+r+4+d),y+dir*d*.5);
           }
-          for(const q of points){
-            const d=Math.hypot(Math.max(l-q.x,0,q.x-u),Math.max(t-q.y,0,q.y-b));
-            if(d<q.r+2)score+=300;
-          }
-          if(!best||score<best.score)best={l,t,u,b,cx,cy,score};
+          consider(x,y+side*(r+h/2+3+d));
         }
       }
-      const pos=best||{cx:Math.max(left+width/2,Math.min(x,W-width/2-3)),cy:y-r-9};
-      if(best)positions.push(best);
-      if(Math.abs(pos.cy-y)>6){
-        make(guides,"line",{x1:x,y1:y,x2:pos.cx+(x<pos.cx?-1:1)*width/2,y2:pos.cy,stroke:"#9daec2"});
+      if(!best||best.score>45){
+        for(let cy=h/2+1;cy<bottom+12-h/2;cy+=h/2){
+          for(let cx=left+width/2-8;cx<W-width/2-3;cx+=12)consider(cx,cy);
+        }
       }
+      const pos=best||{cx:Math.max(left+width/2,Math.min(x,W-width/2-3)),cy:y-r-9,ax:x,ay:y-r};
+      if(best)positions.push(best);
+      const guide=Math.hypot(pos.ax-x,pos.ay-y)>r+6?
+        make(guides,"line",{x1:x,y1:y,x2:pos.ax,y2:pos.ay,class:"bubbleGuide"}):null;
       const g=make(svg,"g",{class:"bubblePoint",tabindex:0,role:"button",
-        "aria-label":a.name+" "+describe(a).map(v=>v.join(" ")).join("，")});
+        "aria-label":a.name+" "+describe(a,perf).map(v=>v.join(" ")).join("，")});
       make(g,"circle",{cx:x,cy:y,r:Math.max(r,11),fill:"transparent"});
-      make(g,"circle",{cx:x,cy:y,r,fill:color(a.bubble.corr),class:"dot"});
+      make(g,"circle",{cx:x,cy:y,r,fill,class:"dot"});
       make(g,"text",{x:pos.cx,y:pos.cy+font*.35,"font-size":font,"text-anchor":"middle"},label);
-      groups.set(a,g);
+      groups.set(a,{g,guide});
       g.onpointerenter=e=>{if(e.pointerType==="mouse")highlight(a)};
       g.onfocus=g.onclick=()=>highlight(a);
       g.onkeydown=e=>{
@@ -843,9 +961,14 @@ window.createBubbleView = function(assets) {
         if(e.key===" "){e.preventDefault();highlight(a)}
       };
     }
+  }
+  function draw(){
+    charts.forEach(drawChart);
     highlight(current);
   }
-  new ResizeObserver(draw).observe(svg);
+  byId("jumpPerformance").onclick=()=>byId("performanceBoard").scrollIntoView({block:"start"});
+  const resize=new ResizeObserver(draw);
+  for(const c of charts)resize.observe(c.svg);
   return draw;
 };
 
@@ -1189,7 +1312,11 @@ window.createCycleView = function(series, asOf) {
   };
   for(const group of document.querySelectorAll(".period"))group.onclick=e=>{
     const y=Number(e.target.closest("button")?.dataset.period);
-    if(y){state.years=y;if(selection)showDetail(...selection);else drawTable()}
+    if(!y)return;
+    state.years=y;
+    if(selection)showDetail(...selection);
+    else if(!$("bubbles").hidden){syncButtons();bubbleView()}
+    else drawTable();
   };
   function option(value,label,selected){
     return `<option value="${esc(value)}" ${selected?"selected":""}>${esc(label)}</option>`;
@@ -1261,7 +1388,7 @@ window.createCycleView = function(series, asOf) {
   let fromBubbles=false;
   const back=document.querySelector(".back");
   back.onclick=()=>{location.hash=fromBubbles?"bubbles":"overview"};
-  const bubbleView=window.createBubbleView(assets);
+  const bubbleView=window.createBubbleView(assets,()=>state.years);
   let cycleView;
   async function showCycles(){
     const ticket=++requestId, error=$("cycleError");
@@ -1299,7 +1426,9 @@ window.createCycleView = function(series, asOf) {
       plot?.destroy();plot=null;selection=null;
       fromBubbles=!!bubbles;
       $("detail").hidden=true;$("overview").hidden=!!bubbles||cycles;
-      if(cycles)showCycles();else if(bubbles)bubbleView();else drawTable();
+      if(cycles)showCycles();
+      else if(bubbles){syncButtons();bubbleView()}
+      else drawTable();
       window.scrollTo(0,scrollPos);
     }
   }
