@@ -143,14 +143,18 @@ h2{font-size:16px;font-weight:650;white-space:nowrap}
 .legend{gap:23px;font-size:12px;color:#54637c}
 .legend span{gap:6px;white-space:nowrap}
 .legend i{width:16px;border-top:2.5px solid var(--c);display:block}
+.legend i.area{height:10px;background:rgba(198,116,26,.15);border-top-width:2px}
 .legend i.dash{border-top-style:dashed}
 .legend b{color:var(--c);font-size:13px;min-width:45px}
-#cursorDate,.key{margin-left:auto;font-size:12px;white-space:nowrap}
-#cursorDate{border-radius:5px;padding:4px 9px;background:#f0f4fc;color:#314c84;font-weight:600}
+.legend small{font-size:inherit;color:var(--muted);margin-left:3px}
+.plothead time,.key{margin-left:auto;font-size:12px;white-space:nowrap}
+.plothead time{border-radius:5px;padding:4px 9px;background:#f0f4fc;color:#314c84;font-weight:600}
 .key{gap:14px;color:var(--muted)}
 .key span::before{content:"";display:inline-block;width:10px;height:11px;border-radius:2px;background:currentColor;opacity:.32;vertical-align:-1px;margin-right:5px}
 .plot{position:relative}
 .plot canvas{display:block;touch-action:pan-y;width:100%;height:clamp(190px,25vh,345px);cursor:crosshair}
+#drawdownPlot{margin-bottom:12px}
+#drawdownPlot canvas{height:clamp(135px,15vh,205px)}
 .cursor{position:absolute;top:9px;bottom:27px;pointer-events:none;border-left:1px dashed #4f6087;display:none}
 .cursor i{width:8px;height:8px;background:var(--c);border-radius:50%;position:absolute;border:1.5px solid white;left:-1px;transform:translate(-50%,-50%)}
 .plothead.lower{border-top:1px solid var(--line);margin-top:6px}
@@ -588,9 +592,13 @@ dd{font-size:13px;color:#53617a;line-height:1.7}
         <div class="plot" id="signalPlot"><canvas tabindex="0" aria-label="资产价格、指标及信号底色。按左右键逐日查看"></canvas><div class="cursor"></div></div>
         <div class="plotfoot"><span id="flips"></span><span id="dates"></span></div>
         <p id="indicatorDate" hidden></p>
+        <div class="plothead lower">
+          <h2>动态回撤</h2><div id="drawdownLegend" class="legend"></div><time id="drawdownDate"></time>
+        </div>
+        <div class="plot" id="drawdownPlot"><canvas tabindex="0" aria-label="策略与半仓基准相对各自区间内前期高点的回撤。按左右键逐日查看"></canvas><div class="cursor"></div></div>
       </div>
     </div>
-    <p class="caption">两图共用日期轴，移动指针、轻触或使用方向键可同步读数。净值起点为 1，相对净值为策略净值除以半仓基准净值。价格按对数刻度显示。</p>
+    <p class="caption">相对净值为策略净值除以半仓基准净值。浅橙色面积在右轴 1 的虚线上方表示跑赢基准，下方表示跑输。回撤按所选区间内各自的历史最高净值计算。价格采用对数刻度。三图日期对齐，移动指针、轻触或使用方向键可同步读数。</p>
   </section>
 </main>
 <dialog id="watchDialog" aria-labelledby="watchTitle" aria-describedby="watchHint">
@@ -638,6 +646,14 @@ window.renderSignalCharts = function(raw,row,period) {
   const normal=key=>take(key).map(v=>v==null?null:v/raw[key][first]);
   const strategy=normal("strategy"), benchmark=normal("benchmark");
   const relative=strategy.map((v,i)=>v==null||!benchmark[i]?null:v/benchmark[i]);
+  function drawdown(values){
+    let peak=0;
+    return values.map(v=>{
+      if(v==null)return null;
+      peak=Math.max(peak,v);
+      return v/peak-1;
+    });
+  }
   const price=take("price"), feature=take("indicator"), signal=take("signal");
   const latestFeature=feature?.findLastIndex(Number.isFinite);
   $("indicatorDate").hidden=!feature || latestFeature===n-1;
@@ -649,10 +665,14 @@ window.renderSignalCharts = function(raw,row,period) {
   const pct=v=>(v*100).toFixed(2)+"%";
   const navFmt=v=>v.toFixed(3);
   const num=v=>v.toLocaleString("en-US",{maximumFractionDigits:Math.abs(v)>=100?2:4});
-  const line=(label,values,color,axis,format=num,dash=false)=>({label,values,color,axis,format,dash});
+  const line=(label,values,color,axis,format=num,base=null)=>({label,values,color,axis,format,base});
   const navLines=[
     line("策略",strategy,colors.nav,0,navFmt),line("半仓基准",benchmark,colors.bench,0,navFmt),
-    line("相对 · 右轴",relative,colors.ratio,1,navFmt,true)
+    line("相对 · 右轴",relative,colors.ratio,1,navFmt,1)
+  ];
+  const ddLines=[
+    line("策略",drawdown(strategy),colors.nav,0,pct),
+    {...line("半仓基准",drawdown(benchmark),"#a86922",0,pct),dash:true}
   ];
   const signalLines=[line("资产价格",price,colors.price,0)];
   if(feature && row.indicator)signalLines.push(line(row.indicator+" · 右轴",feature,colors.indicator,1));
@@ -663,26 +683,41 @@ window.renderSignalCharts = function(raw,row,period) {
       const label=document.createElement("span");
       label.style.setProperty("--c",spec.color);
       const stroke=document.createElement("i");
+      if(spec.base!=null)stroke.className="area";
       if(spec.dash)stroke.className="dash";
       spec.out=document.createElement("b");
       label.append(stroke,spec.label,spec.out);
+      if(lines===ddLines){
+        const maxDD=document.createElement("small");
+        maxDD.textContent="最大 "+pct(Math.min(...spec.values.filter(Number.isFinite)));
+        label.appendChild(maxDD);
+      }
       box.append(label);
     }
   }
   const pos=line("信号",signal,"#495775",0,pct);
   legend("navLegend",navLines);
+  legend("drawdownLegend",ddLines);
   legend("signalLegend",[...signalLines,pos]);
   pos.out.parentElement.querySelector("i").remove();
 
-  const plots=["navPlot","signalPlot"].map((id,i)=>{
+  const plots=[["navPlot",navLines],["signalPlot",signalLines],["drawdownPlot",ddLines]].map(([id,lines])=>{
     const el=$(id),canvas=el.querySelector("canvas");
-    return {canvas,ctx:canvas.getContext("2d"),cursor:el.querySelector(".cursor"),lines:i?signalLines:navLines,lower:!!i};
+    return {canvas,ctx:canvas.getContext("2d"),cursor:el.querySelector(".cursor"),lines,isSignal:lines===signalLines};
   });
   let selected=n-1, hover=false;
   const top=9, bottom=27;
   function axis(lines,idx,log,h){
     const values=lines.filter(l=>l.axis===idx).flatMap(l=>l.values.filter(Number.isFinite));
     if(!values.length)return null;
+    if(lines===ddLines){
+      // Both series share a percentage scale, anchored at the high-water mark.
+      const raw=-Math.min(...values)*100/4 || .25;
+      const power=10**Math.floor(Math.log10(raw));
+      const step=power*[1,1.25,1.5,2,2.5,3,4,5,6,8,10].find(k=>power*k>=raw);
+      const ticks=Array.from({length:5},(_,j)=>-j*step/100);
+      return {ticks,y:v=>top+(h-top-bottom)*v/ticks[4],format:v=>+(v*100).toPrecision(4)+"%"};
+    }
     const scale=log?Math.log:v=>v;
     const a=scale(Math.min(...values)), b=scale(Math.max(...values));
     const pad=(b-a)*.065 || Math.abs(b)*.015 || .01;
@@ -722,7 +757,7 @@ window.renderSignalCharts = function(raw,row,period) {
     }
   }
   function draw(plot){
-    const {canvas,ctx,lines,lower}=plot;
+    const {canvas,ctx,lines,isSignal}=plot;
     const {width:w,height:h}=canvas.getBoundingClientRect();
     if(!w || !h)return;
     const dpr=Math.min(window.devicePixelRatio||1,3);
@@ -731,11 +766,11 @@ window.renderSignalCharts = function(raw,row,period) {
     const small=w<610, bottomY=h-bottom;
     const left=small?46:73, right=w-(small?43:70);
     const xs=timeline.map(t=>left+t*(right-left));
-    const axes=[axis(lines,0,lower,h),axis(lines,1,false,h)];
+    const axes=[axis(lines,0,isSignal,h),axis(lines,1,false,h)];
     Object.assign(plot,{xs,axes});
     ctx.font=(small?"10":"11.5")+'px "Segoe UI",Arial,sans-serif';
     ctx.textBaseline="middle";
-    if(lower)background(ctx,xs,bottomY);
+    if(isSignal)background(ctx,xs,bottomY);
     for(let j=0;j<5;j++){
       const y=top+j*(bottomY-top)/4;
       ctx.strokeStyle="#e2e8f1";ctx.lineWidth=.85;
@@ -768,13 +803,23 @@ window.renderSignalCharts = function(raw,row,period) {
       // 只连接实际观测，悬浮读数对缺失值保持留空。
       for(let i=0;i<n;i++)if(l.values[i]!=null)ctx.lineTo(xs[i],scale.y(l.values[i]));
       ctx.stroke();ctx.setLineDash([]);
+      if(l.base!=null){
+        const baseY=scale.y(l.base);
+        ctx.save();
+        ctx.lineTo(right,baseY);ctx.lineTo(left,baseY);ctx.closePath();
+        ctx.fillStyle=l.color;ctx.globalAlpha=.15;ctx.fill();
+        ctx.globalAlpha=.6;ctx.lineWidth=1;ctx.setLineDash([4,4]);
+        ctx.beginPath();ctx.moveTo(left,baseY);ctx.lineTo(right,baseY);ctx.stroke();
+        ctx.restore();
+      }
     }
-    if(lower)markers(ctx,xs,bottomY);
+    if(isSignal)markers(ctx,xs,bottomY);
   }
   function read(i,active){
     selected=i;hover=active;
     $("cursorDate").textContent=dates[i];
-    for(const spec of [...navLines,...signalLines,pos]){
+    $("drawdownDate").textContent=dates[i];
+    for(const spec of [...navLines,...ddLines,...signalLines,pos]){
       const v=spec.values[i];
       spec.out.textContent=v==null?"—":spec.format(v);
     }
